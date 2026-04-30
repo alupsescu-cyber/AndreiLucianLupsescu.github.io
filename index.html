@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Digitalització</title>
 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
   <style>
     * {
       margin: 0;
@@ -13,159 +15,264 @@
       scroll-behavior: smooth;
     }
 
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --card: #f5f5f7;
+      --border: #e5e5e5;
+      --accent: #111111;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0f;
+        --text: #f5f5f7;
+        --muted: #a1a1aa;
+        --card: #17171d;
+        --border: #2a2a33;
+        --accent: #ffffff;
+      }
+    }
+
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #ffffff;
-      color: #111;
-      line-height: 1.6;
-    }
-
-    header {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 40px 20px;
-    }
-
-    header h1 {
-      font-size: clamp(3rem, 8vw, 6rem);
-      letter-spacing: -3px;
-      margin-bottom: 20px;
-    }
-
-    header p {
-      font-size: 1.3rem;
-      color: #555;
-      max-width: 650px;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
     }
 
     nav {
       position: fixed;
-      top: 20px;
+      top: 22px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(255,255,255,0.9);
-      backdrop-filter: blur(10px);
-      border: 1px solid #ddd;
-      border-radius: 999px;
-      padding: 10px 18px;
       z-index: 1000;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      nav {
+        background: rgba(15,15,20,0.75);
+      }
     }
 
     nav a {
+      color: var(--text);
       text-decoration: none;
-      color: #111;
-      margin: 0 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
       font-size: 14px;
-      font-weight: bold;
+      font-weight: 600;
+      transition: 0.3s;
     }
 
     nav a:hover {
-      color: #666;
+      background: var(--text);
+      color: var(--bg);
     }
 
-    .container {
-      max-width: 1200px;
-      margin: auto;
-      padding: 60px 20px;
-    }
-
-    .intro {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-
-    .intro h2 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-    }
-
-    .intro p {
-      color: #666;
-    }
-
-    .grid {
+    header {
+      min-height: 100vh;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
+      place-items: center;
+      text-align: center;
+      padding: 120px 22px 60px;
+      position: relative;
     }
 
-    .card {
-      background: #f7f7f7;
-      border: 1px solid #e5e5e5;
-      border-radius: 24px;
-      padding: 30px;
-      min-height: 240px;
-      transition: 0.3s ease;
+    .hero {
+      max-width: 900px;
+      animation: fadeUp 1s ease forwards;
     }
 
-    .card:hover {
-      transform: translateY(-8px);
-      background: #fff;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+    .tag {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
     }
 
-    .card h3 {
-      font-size: 1.5rem;
-      margin-bottom: 15px;
+    h1 {
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      letter-spacing: -6px;
+      line-height: 0.95;
+      margin-bottom: 24px;
     }
 
-    .card p {
-      color: #555;
-      margin-bottom: 25px;
+    .hero p {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: var(--muted);
+      max-width: 680px;
+      margin: auto;
+    }
+
+    .hero-buttons {
+      margin-top: 34px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .btn {
       display: inline-block;
-      text-decoration: none;
-      background: #111;
-      color: white;
-      padding: 12px 20px;
+      padding: 13px 22px;
       border-radius: 999px;
-      font-size: 14px;
-      font-weight: bold;
-      transition: 0.3s ease;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
     }
 
     .btn:hover {
-      background: #444;
-      transform: scale(1.05);
+      transform: translateY(-4px) scale(1.03);
     }
 
-    section {
-      padding: 90px 20px;
-      border-top: 1px solid #eee;
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 22px;
     }
 
-    section h2 {
-      font-size: 2.2rem;
-      margin-bottom: 15px;
+    .section-title {
+      margin-bottom: 35px;
     }
 
-    section p {
-      max-width: 800px;
-      color: #555;
+    .section-title h2 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      letter-spacing: -2px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      margin-top: 10px;
       font-size: 1.1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      min-height: 245px;
+      transition: 0.35s;
+      opacity: 0;
+      transform: translateY(35px);
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 70px rgba(0,0,0,0.18);
+    }
+
+    .number {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .detail {
+      max-width: 1000px;
+      margin: 70px auto;
+      padding: 45px;
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      background: var(--card);
+      opacity: 0;
+      transform: translateY(35px);
+      transition: 0.6s;
+    }
+
+    .detail.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .detail h2 {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+    }
+
+    .detail p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 780px;
     }
 
     footer {
       text-align: center;
-      padding: 40px 20px;
-      color: #777;
-      border-top: 1px solid #eee;
+      padding: 60px 20px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @media (max-width: 700px) {
       nav {
-        display: none;
+        width: calc(100% - 30px);
+        overflow-x: auto;
+        justify-content: flex-start;
       }
 
-      header h1 {
-        letter-spacing: -1px;
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      .detail {
+        padding: 28px;
       }
     }
   </style>
@@ -174,132 +281,112 @@
 <body>
 
   <nav>
-    <a href="#resum">Resum</a>
+    <a href="#inicio">Inici</a>
     <a href="#apartats">Apartats</a>
-    <a href="#contacte">Final</a>
+    <a href="#treballs">Treballs</a>
   </nav>
 
-  <header id="resum">
-    <h1>Digitalització</h1>
-    <p>
-      Portafoli digital de l’assignatura. Aquí es recullen els treballs,
-      projectes i activitats realitzades durant el curs.
-    </p>
+  <header id="inicio">
+    <div class="hero">
+      <span class="tag">Portafoli digital · 2025</span>
+      <h1>Digitalització</h1>
+      <p>
+        Un portafoli modern, minimalista i professional amb els projectes,
+        activitats i aprenentatges de l’assignatura.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#apartats">Veure apartats</a>
+        <a class="btn btn-secondary" href="#treballs">Explorar treballs</a>
+      </div>
+    </div>
   </header>
 
-  <main class="container" id="apartats">
-    <div class="intro">
-      <h2>Apartats del projecte</h2>
-      <p>Explora els diferents continguts treballats a l’assignatura.</p>
+  <main id="apartats">
+    <div class="section-title">
+      <h2>Apartats</h2>
+      <p>Els continguts principals treballats durant el curs.</p>
     </div>
 
     <div class="grid">
-
-      <div class="card">
-        <h3>Portada / Petit resum</h3>
-        <p>Presentació general del portafoli i resum dels aprenentatges.</p>
-        <a class="btn" href="#portada">Veure apartat</a>
-      </div>
-
-      <div class="card">
-        <h3>Mecanografia</h3>
-        <p>Pràctiques per millorar la velocitat i precisió escrivint.</p>
-        <a class="btn" href="#mecanografia">Veure apartat</a>
-      </div>
-
-      <div class="card">
-        <h3>Pàgina web</h3>
-        <p>Creació d’una pàgina web amb disseny clar i professional.</p>
-        <a class="btn" href="#pagina-web">Veure apartat</a>
-      </div>
-
-      <div class="card">
-        <h3>Full de càlcul</h3>
-        <p>Ús de taules, dades, fórmules i organització d’informació.</p>
-        <a class="btn" href="#full-calcul">Veure apartat</a>
-      </div>
-
-      <div class="card">
-        <h3>Projecte Cre8 + Audio</h3>
-        <p>Projecte creatiu combinant eines digitals i elements d’àudio.</p>
-        <a class="btn" href="#cre8-audio">Veure apartat</a>
-      </div>
-
-      <div class="card">
-        <h3>Tractament vídeo</h3>
-        <p>Edició, millora i preparació de vídeos digitals.</p>
-        <a class="btn" href="#tractament-video">Veure apartat</a>
-      </div>
-
-      <div class="card">
-        <h3>T. de vídeo</h3>
-        <p>Treball relacionat amb tècniques, formats i llenguatge audiovisual.</p>
-        <a class="btn" href="#t-video">Veure apartat</a>
-      </div>
-
-      <div class="card">
-        <h3>Micro:bit</h3>
-        <p>Programació i activitats amb la placa Micro:bit.</p>
-        <a class="btn" href="#microbit">Veure apartat</a>
-      </div>
-
-      <div class="card">
-        <h3>Producció multimèdia</h3>
-        <p>Creació de continguts combinant imatge, so, vídeo i disseny.</p>
-        <a class="btn" href="#produccio">Veure apartat</a>
-      </div>
-
+      <div class="card"><div class="number">01</div><h3>Portada / Petit resum</h3><p>Presentació general del portafoli.</p><a class="btn btn-primary" href="#portada">Veure</a></div>
+      <div class="card"><div class="number">02</div><h3>Mecanografia</h3><p>Pràctica de rapidesa i precisió escrivint.</p><a class="btn btn-primary" href="#mecanografia">Veure</a></div>
+      <div class="card"><div class="number">03</div><h3>Pàgina web</h3><p>Disseny i creació d’una web digital.</p><a class="btn btn-primary" href="#pagina-web">Veure</a></div>
+      <div class="card"><div class="number">04</div><h3>Full de càlcul</h3><p>Organització de dades, taules i fórmules.</p><a class="btn btn-primary" href="#full-calcul">Veure</a></div>
+      <div class="card"><div class="number">05</div><h3>Projecte Cre8 + Audio</h3><p>Creativitat digital combinada amb àudio.</p><a class="btn btn-primary" href="#cre8">Veure</a></div>
+      <div class="card"><div class="number">06</div><h3>Tractament vídeo</h3><p>Edició i millora de contingut audiovisual.</p><a class="btn btn-primary" href="#tractament-video">Veure</a></div>
+      <div class="card"><div class="number">07</div><h3>T. de vídeo</h3><p>Conceptes i tècniques del llenguatge audiovisual.</p><a class="btn btn-primary" href="#t-video">Veure</a></div>
+      <div class="card"><div class="number">08</div><h3>Micro:bit</h3><p>Programació amb placa Micro:bit.</p><a class="btn btn-primary" href="#microbit">Veure</a></div>
+      <div class="card"><div class="number">09</div><h3>Producció multimèdia</h3><p>Creació de continguts digitals combinats.</p><a class="btn btn-primary" href="#multimedia">Veure</a></div>
     </div>
   </main>
 
-  <section id="portada">
-    <h2>Portada / Petit resum</h2>
-    <p>Aquesta pàgina presenta el meu portafoli de Digitalització i mostra els principals treballs fets durant el curs.</p>
+  <section id="treballs">
+    <div class="detail" id="portada">
+      <h2>Portada / Petit resum</h2>
+      <p>Aquí pots explicar què és aquest portafoli, què has après i quins treballs hi apareixen.</p>
+    </div>
+
+    <div class="detail" id="mecanografia">
+      <h2>Mecanografia</h2>
+      <p>Afegeix captures de resultats, exercicis o una explicació sobre la millora de velocitat i precisió.</p>
+    </div>
+
+    <div class="detail" id="pagina-web">
+      <h2>Pàgina web</h2>
+      <p>Explica com has creat aquesta pàgina, quines eines has fet servir i què has après sobre disseny web.</p>
+    </div>
+
+    <div class="detail" id="full-calcul">
+      <h2>Full de càlcul</h2>
+      <p>Inclou informació sobre taules, gràfics, fórmules o activitats fetes amb fulls de càlcul.</p>
+    </div>
+
+    <div class="detail" id="cre8">
+      <h2>Projecte Cre8 + Audio</h2>
+      <p>Descriu el projecte, els recursos utilitzats i com has treballat l’àudio dins la producció.</p>
+    </div>
+
+    <div class="detail" id="tractament-video">
+      <h2>Tractament vídeo</h2>
+      <p>Explica el procés d’edició, els programes utilitzats i el resultat final del vídeo.</p>
+    </div>
+
+    <div class="detail" id="t-video">
+      <h2>T. de vídeo</h2>
+      <p>Afegeix teoria, conceptes importants o treballs relacionats amb el llenguatge audiovisual.</p>
+    </div>
+
+    <div class="detail" id="microbit">
+      <h2>Micro:bit</h2>
+      <p>Mostra els projectes programats amb Micro:bit, el codi utilitzat i què feia cada programa.</p>
+    </div>
+
+    <div class="detail" id="multimedia">
+      <h2>Producció multimèdia</h2>
+      <p>Presenta continguts creats combinant imatge, so, vídeo, text i disseny digital.</p>
+    </div>
   </section>
 
-  <section id="mecanografia">
-    <h2>Mecanografia</h2>
-    <p>En aquest apartat es poden afegir captures, resultats o explicacions sobre les pràctiques de mecanografia.</p>
-  </section>
-
-  <section id="pagina-web">
-    <h2>Pàgina web</h2>
-    <p>Aquí es mostra el procés de creació d’una pàgina web, el disseny utilitzat i les eines emprades.</p>
-  </section>
-
-  <section id="full-calcul">
-    <h2>Full de càlcul</h2>
-    <p>Apartat dedicat a l’ús de fulls de càlcul, fórmules, taules i gràfics.</p>
-  </section>
-
-  <section id="cre8-audio">
-    <h2>Projecte Cre8 + Audio</h2>
-    <p>En aquest projecte s’han treballat elements creatius i d’àudio per crear una producció digital.</p>
-  </section>
-
-  <section id="tractament-video">
-    <h2>Tractament vídeo</h2>
-    <p>Aquí pots explicar com has editat vídeos, quines eines has fet servir i quin resultat has obtingut.</p>
-  </section>
-
-  <section id="t-video">
-    <h2>T. de vídeo</h2>
-    <p>Apartat sobre teoria o treballs relacionats amb el vídeo digital i el llenguatge audiovisual.</p>
-  </section>
-
-  <section id="microbit">
-    <h2>Micro:bit</h2>
-    <p>Espai per explicar les activitats de programació fetes amb Micro:bit.</p>
-  </section>
-
-  <section id="produccio">
-    <h2>Producció multimèdia</h2>
-    <p>Apartat final dedicat a la creació de continguts multimèdia combinant diferents formats digitals.</p>
-  </section>
-
-  <footer id="contacte">
-    <p>© 2025 · Portafoli de Digitalització</p>
+  <footer>
+    © 2025 · Digitalització · Portafoli digital
   </footer>
+
+  <script>
+    const elements = document.querySelectorAll('.card, .detail');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    elements.forEach(element => observer.observe(element));
+  </script>
 
 </body>
 </html>
