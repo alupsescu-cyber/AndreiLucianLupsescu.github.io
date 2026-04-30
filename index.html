@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digitalització</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #111;
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      letter-spacing: -3px;
+      margin-bottom: 20px;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      color: #555;
+      max-width: 650px;
+    }
+
+    nav {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid #ddd;
+      border-radius: 999px;
+      padding: 10px 18px;
+      z-index: 1000;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #111;
+      margin: 0 10px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #666;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .intro h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      color: #666;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #f7f7f7;
+      border: 1px solid #e5e5e5;
+      border-radius: 24px;
+      padding: 30px;
+      min-height: 240px;
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: #fff;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #111;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #444;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 90px 20px;
+      border-top: 1px solid #eee;
+    }
+
+    section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+
+    section p {
+      max-width: 800px;
+      color: #555;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #777;
+      border-top: 1px solid #eee;
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        display: none;
+      }
+
+      header h1 {
+        letter-spacing: -1px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="#resum">Resum</a>
+    <a href="#apartats">Apartats</a>
+    <a href="#contacte">Final</a>
+  </nav>
+
+  <header id="resum">
+    <h1>Digitalització</h1>
+    <p>
+      Portafoli digital de l’assignatura. Aquí es recullen els treballs,
+      projectes i activitats realitzades durant el curs.
+    </p>
+  </header>
+
+  <main class="container" id="apartats">
+    <div class="intro">
+      <h2>Apartats del projecte</h2>
+      <p>Explora els diferents continguts treballats a l’assignatura.</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Portada / Petit resum</h3>
+        <p>Presentació general del portafoli i resum dels aprenentatges.</p>
+        <a class="btn" href="#portada">Veure apartat</a>
+      </div>
+
+      <div class="card">
+        <h3>Mecanografia</h3>
+        <p>Pràctiques per millorar la velocitat i precisió escrivint.</p>
+        <a class="btn" href="#mecanografia">Veure apartat</a>
+      </div>
+
+      <div class="card">
+        <h3>Pàgina web</h3>
+        <p>Creació d’una pàgina web amb disseny clar i professional.</p>
+        <a class="btn" href="#pagina-web">Veure apartat</a>
+      </div>
+
+      <div class="card">
+        <h3>Full de càlcul</h3>
+        <p>Ús de taules, dades, fórmules i organització d’informació.</p>
+        <a class="btn" href="#full-calcul">Veure apartat</a>
+      </div>
+
+      <div class="card">
+        <h3>Projecte Cre8 + Audio</h3>
+        <p>Projecte creatiu combinant eines digitals i elements d’àudio.</p>
+        <a class="btn" href="#cre8-audio">Veure apartat</a>
+      </div>
+
+      <div class="card">
+        <h3>Tractament vídeo</h3>
+        <p>Edició, millora i preparació de vídeos digitals.</p>
+        <a class="btn" href="#tractament-video">Veure apartat</a>
+      </div>
+
+      <div class="card">
+        <h3>T. de vídeo</h3>
+        <p>Treball relacionat amb tècniques, formats i llenguatge audiovisual.</p>
+        <a class="btn" href="#t-video">Veure apartat</a>
+      </div>
+
+      <div class="card">
+        <h3>Micro:bit</h3>
+        <p>Programació i activitats amb la placa Micro:bit.</p>
+        <a class="btn" href="#microbit">Veure apartat</a>
+      </div>
+
+      <div class="card">
+        <h3>Producció multimèdia</h3>
+        <p>Creació de continguts combinant imatge, so, vídeo i disseny.</p>
+        <a class="btn" href="#produccio">Veure apartat</a>
+      </div>
+
+    </div>
+  </main>
+
+  <section id="portada">
+    <h2>Portada / Petit resum</h2>
+    <p>Aquesta pàgina presenta el meu portafoli de Digitalització i mostra els principals treballs fets durant el curs.</p>
+  </section>
+
+  <section id="mecanografia">
+    <h2>Mecanografia</h2>
+    <p>En aquest apartat es poden afegir captures, resultats o explicacions sobre les pràctiques de mecanografia.</p>
+  </section>
+
+  <section id="pagina-web">
+    <h2>Pàgina web</h2>
+    <p>Aquí es mostra el procés de creació d’una pàgina web, el disseny utilitzat i les eines emprades.</p>
+  </section>
+
+  <section id="full-calcul">
+    <h2>Full de càlcul</h2>
+    <p>Apartat dedicat a l’ús de fulls de càlcul, fórmules, taules i gràfics.</p>
+  </section>
+
+  <section id="cre8-audio">
+    <h2>Projecte Cre8 + Audio</h2>
+    <p>En aquest projecte s’han treballat elements creatius i d’àudio per crear una producció digital.</p>
+  </section>
+
+  <section id="tractament-video">
+    <h2>Tractament vídeo</h2>
+    <p>Aquí pots explicar com has editat vídeos, quines eines has fet servir i quin resultat has obtingut.</p>
+  </section>
+
+  <section id="t-video">
+    <h2>T. de vídeo</h2>
+    <p>Apartat sobre teoria o treballs relacionats amb el vídeo digital i el llenguatge audiovisual.</p>
+  </section>
+
+  <section id="microbit">
+    <h2>Micro:bit</h2>
+    <p>Espai per explicar les activitats de programació fetes amb Micro:bit.</p>
+  </section>
+
+  <section id="produccio">
+    <h2>Producció multimèdia</h2>
+    <p>Apartat final dedicat a la creació de continguts multimèdia combinant diferents formats digitals.</p>
+  </section>
+
+  <footer id="contacte">
+    <p>© 2025 · Portafoli de Digitalització</p>
+  </footer>
+
+</body>
+</html>
